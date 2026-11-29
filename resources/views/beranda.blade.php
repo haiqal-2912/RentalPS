@@ -2,10 +2,11 @@
 @section('title', 'Home - PsOne')
 
 @section('content')
-    @include('layout.card')
-    <div class="container-fluid pt-4 px-4">
-        <div class="row g-4">
-
-        </div>
-    </div>
+    @if (auth()->user()->role === 'kasir')
+        @include('layout.card')
+        @livewire('dashboard-kasir-component')
+    @else
+        {{-- Pelanggan: langsung melihat Live Slot Board --}}
+        @livewire('jadwal-slot-component')
+    @endif
 @endsection

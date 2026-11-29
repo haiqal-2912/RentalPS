@@ -15,7 +15,7 @@ class PlaystationComponent extends Component
     use WithPagination, WithoutUrlPagination, WithFileUploads, ChecksRole;
     protected $paginationTheme = 'bootstrap';
     public $addPage, $editPage = false;
-    public $Type, $no_seri, $foto, $harga_sewa, $id;
+    public $Type, $no_seri, $foto, $harga_sewa, $id, $fasilitas, $daftar_game;
     public function render()
     {
         if ($this->isKasir()) {
@@ -42,6 +42,8 @@ class PlaystationComponent extends Component
             'no_seri' => 'required',
             'foto' => 'required|image',
             'harga_sewa' => 'required|integer|min:0',
+            'fasilitas' => 'nullable|max:255',
+            'daftar_game' => 'nullable|max:500',
         ], [
             'Type.required' => 'Type Tidak Boleh Kosong!',
             'no_seri.required' => 'Serial Number Tidak Boleh Kosong!',
@@ -59,6 +61,8 @@ class PlaystationComponent extends Component
             'no_seri' => $this->no_seri,
             'foto' => $this->foto->hashName(),
             'harga_sewa' => $this->harga_sewa,
+            'fasilitas' => $this->fasilitas,
+            'daftar_game' => $this->daftar_game,
         ]);
         $this->dispatch('lihat-playstation');
         session()->flash('success', 'Data Berhasil Di Simpan');
@@ -74,6 +78,8 @@ class PlaystationComponent extends Component
         $this->Type = $playstation->Type;
         $this->no_seri = $playstation->no_seri;
         $this->harga_sewa = $playstation->harga_sewa;
+        $this->fasilitas = $playstation->fasilitas;
+        $this->daftar_game = $playstation->daftar_game;
     }
     public function update()
     {
@@ -85,6 +91,8 @@ class PlaystationComponent extends Component
                 'Type' => $this->Type,
                 'no_seri' => $this->no_seri,
                 'harga_sewa' => $this->harga_sewa,
+                'fasilitas' => $this->fasilitas,
+                'daftar_game' => $this->daftar_game,
             ]);
         } else {
             unlink(public_path('storage/playstation/' . $playstation->foto));
@@ -95,6 +103,8 @@ class PlaystationComponent extends Component
                 'no_seri' => $this->no_seri,
                 'foto' => $this->foto->hashName(),
                 'harga_sewa' => $this->harga_sewa,
+                'fasilitas' => $this->fasilitas,
+                'daftar_game' => $this->daftar_game,
             ]);
         }
         session()->flash('success', 'Berhasil Data diubah');

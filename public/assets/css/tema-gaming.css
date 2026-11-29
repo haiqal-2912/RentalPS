@@ -1,0 +1,228 @@
+/* =====================================================================
+   Tema Gaming: Deep Navy + Electric Cyan (menimpa template Dashmin yang terang)
+   Dimuat SETELAH style.css.
+   ===================================================================== */
+:root {
+    --navy: #0a1128;
+    --panel: #101a36;
+    --panel-2: #152248;
+    --garis: rgba(0, 229, 255, .16);
+    --teks: #d7e2f5;
+    --teks-redup: #8ea3c4;
+    --judul: #f2f7ff;
+    --cyan: #00e5ff;
+    --hijau: #22c55e;
+    --kuning: #facc15;
+    --merah: #ef4444;
+    --biru-layar: #2f7bff;
+
+    /* variabel bawaan template */
+    --primary: #00e5ff;
+    --light: #101a36;   /* panel & sidebar */
+    --dark: #d7e2f5;    /* dipakai template sebagai warna teks menu */
+}
+
+[x-cloak] { display: none !important; }
+
+html, body {
+    background: var(--navy);
+    color: var(--teks);
+    font-family: 'Inter', 'Heebo', sans-serif;
+}
+.container-xxl.bg-white, .bg-white, .content { background: var(--navy) !important; }
+.bg-light { background-color: var(--panel) !important; }
+.bg-light.rounded, .card { border: 1px solid var(--garis); }
+#spinner.bg-white { background: var(--navy) !important; }
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { color: var(--judul); }
+.text-muted { color: var(--teks-redup) !important; }
+.text-primary { color: var(--cyan) !important; }
+.text-dark { color: var(--judul) !important; }
+hr { border-color: var(--garis); opacity: 1; }
+a { color: var(--cyan); }
+a:hover { color: #7df3ff; }
+.border, .border-top, .border-bottom { border-color: var(--garis) !important; }
+
+/* ---------- Sidebar & navbar ---------- */
+.sidebar { border-right: 1px solid var(--garis); }
+.sidebar .navbar .navbar-nav .nav-link { color: var(--teks-redup); }
+.sidebar .navbar .navbar-nav .nav-link:hover,
+.sidebar .navbar .navbar-nav .nav-link.active { color: var(--cyan); background: rgba(0, 229, 255, .06); }
+.sidebar .navbar .navbar-nav .nav-link i { background: rgba(0, 229, 255, .08); color: var(--cyan); }
+.sidebar .navbar .navbar-nav .nav-link:hover i,
+.sidebar .navbar .navbar-nav .nav-link.active i { background: rgba(0, 229, 255, .18); }
+.navbar-nav .nav-link.active { color: var(--cyan) !important; }
+.content .navbar { border-bottom: 1px solid var(--garis); }
+.content .navbar .navbar-nav .nav-link { color: var(--teks); }
+.content .navbar .sidebar-toggler,
+.content .navbar .navbar-nav .nav-link i { background: rgba(0, 229, 255, .08); color: var(--cyan); }
+.dropdown-menu { background: var(--panel-2) !important; border: 1px solid var(--garis) !important; }
+.dropdown-item { color: var(--teks); }
+.dropdown-item:hover { background: rgba(0, 229, 255, .08); color: var(--cyan); }
+.dropdown-divider { border-color: var(--garis); }
+
+.brand-logo {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px; margin-right: .6rem;
+    border-radius: 10px; border: 1px solid var(--garis);
+    background: rgba(0, 229, 255, .1); color: var(--cyan); font-weight: 700;
+}
+
+/* ---------- Form ---------- */
+input, select, textarea { color-scheme: dark; }
+.form-label { color: var(--teks); }
+.form-control, .form-select {
+    background-color: #0b1530; color: var(--teks);
+    border: 1px solid rgba(255, 255, 255, .14);
+}
+.form-control:focus, .form-select:focus {
+    background-color: #0b1530; color: var(--judul);
+    border-color: var(--cyan); box-shadow: 0 0 0 .2rem rgba(0, 229, 255, .18);
+}
+.form-control::placeholder { color: #5f7396; }
+.form-control:disabled, .form-select:disabled { background-color: #0c1633; opacity: .6; }
+.form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23d7e2f5' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+}
+.form-text { color: var(--teks-redup); }
+
+/* ---------- Tombol ---------- */
+.btn.btn-primary, .btn-primary {
+    background-color: var(--cyan); border-color: var(--cyan);
+    color: #04121f !important; font-weight: 600;
+}
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+    background-color: #33ecff !important; border-color: #33ecff !important; color: #04121f !important;
+    box-shadow: 0 0 18px rgba(0, 229, 255, .45);
+}
+.btn-primary:disabled, .btn-primary.disabled { background-color: #1b6f7b; border-color: #1b6f7b; color: #9fd6dd !important; box-shadow: none; }
+.btn-outline-primary { color: var(--cyan); border-color: var(--cyan); }
+.btn-outline-primary:hover { background: var(--cyan); color: #04121f; }
+.btn-outline-secondary { color: var(--teks); border-color: rgba(255, 255, 255, .28); }
+.btn-outline-secondary:hover, .btn-outline-secondary:active { background: rgba(255, 255, 255, .1); color: #fff; border-color: rgba(255, 255, 255, .4); }
+.btn-outline-secondary.disabled, .btn-outline-secondary:disabled { color: var(--teks-redup); border-color: rgba(255, 255, 255, .18); }
+.btn-outline-success { color: #4ade80; border-color: #4ade80; }
+.btn-outline-success:hover { background: var(--hijau); border-color: var(--hijau); color: #04121f; }
+.btn-outline-danger { color: #f87171; border-color: #f87171; }
+.btn-outline-danger:hover { background: var(--merah); border-color: var(--merah); color: #fff; }
+.btn-success { background: var(--hijau); border-color: var(--hijau); color: #04121f; }
+.btn-success:hover { background: #4ade80; border-color: #4ade80; color: #04121f; }
+.btn-danger { background: var(--merah); border-color: var(--merah); }
+.btn-warning { background: var(--kuning); border-color: var(--kuning); color: #1f1700; }
+.btn-info { background: #38bdf8; border-color: #38bdf8; color: #04121f; }
+.back-to-top { color: #04121f; }
+
+/* ---------- Tabel, kartu, alert, paginasi ---------- */
+.table { color: var(--teks); border-color: var(--garis); --bs-table-bg: transparent; --bs-table-accent-bg: transparent; --bs-table-striped-bg: transparent; }
+.table > :not(caption) > * > * { background-color: transparent; color: var(--teks); border-bottom-color: var(--garis); box-shadow: none; }
+.table > thead > tr > th { color: var(--judul); }
+.table-bordered > :not(caption) > * > * { border-color: var(--garis); }
+
+.card { background: var(--panel-2); color: var(--teks); box-shadow: 0 2px 5px rgba(0, 0, 0, .25); }
+.card-title { color: var(--judul); }
+.list-group-item { background: transparent; color: var(--teks); border-color: var(--garis); }
+
+.alert-success { background: rgba(34, 197, 94, .12); border-color: rgba(34, 197, 94, .4); color: #86efac; }
+.alert-danger { background: rgba(239, 68, 68, .12); border-color: rgba(239, 68, 68, .45); color: #fca5a5; }
+.alert-warning { background: rgba(250, 204, 21, .1); border-color: rgba(250, 204, 21, .4); color: #fde68a; }
+.alert-info { background: rgba(0, 229, 255, .1); border-color: rgba(0, 229, 255, .4); color: #8defff; }
+.alert .alert-heading { color: inherit; }
+
+.page-link { background: var(--panel-2); border-color: var(--garis); color: var(--cyan); }
+.page-link:hover { background: rgba(0, 229, 255, .12); color: var(--cyan); border-color: var(--garis); }
+.page-item.active .page-link { background: var(--cyan); border-color: var(--cyan); color: #04121f; }
+.page-item.disabled .page-link { background: var(--panel); color: var(--teks-redup); border-color: var(--garis); }
+.pagination + p, nav p.small, .text-sm.text-gray-700 { color: var(--teks-redup); }
+
+/* ---------- Banner peringatan ---------- */
+.banner-peringatan {
+    padding: .8rem 1rem; border-radius: 10px;
+    background: rgba(0, 229, 255, .08); border: 1px solid var(--garis); color: #8defff;
+}
+
+/* ---------- Kartu unit (Live Slot Board & monitor kasir) ---------- */
+.unit-kartu {
+    position: relative; height: 100%;
+    border-radius: 14px; border: 2px solid var(--garis);
+    background: rgba(255, 255, 255, .02); padding: 1rem; text-align: center;
+}
+.unit-nama, .slot-nama { display: block; font-weight: 600; color: var(--judul); font-size: 1.05rem; margin-bottom: .35rem; }
+.unit-status, .slot-status { display: block; font-weight: 600; }
+.unit-status-standby { color: var(--teks-redup); }
+.unit-status-booking, .slot-booking .slot-status { color: var(--kuning); }
+.unit-main { border-color: rgba(239, 68, 68, .6); }
+.unit-main .unit-status { color: #f87171; }
+
+.slot-kartu { padding: 0; text-align: center; height: auto; }
+.slot-isi {
+    width: 100%; padding: 1.4rem .75rem; background: transparent; border: 0; color: inherit; border-radius: 12px;
+}
+.slot-waktu { display: block; margin-top: .25rem; color: var(--judul); font-size: 1.1rem; }
+.slot-tersedia { border-color: rgba(34, 197, 94, .7); background: rgba(34, 197, 94, .07); }
+.slot-tersedia .slot-status { color: #4ade80; }
+.slot-booking { border-color: rgba(250, 204, 21, .7); background: rgba(250, 204, 21, .07); }
+.slot-main { border-color: rgba(239, 68, 68, .7); background: rgba(239, 68, 68, .09); }
+.slot-main .slot-status { color: #f87171; }
+.slot-detail {
+    margin: 0 .75rem .85rem; padding: .85rem .25rem 0; text-align: left; font-size: .9rem;
+    border-top: 1px solid var(--garis);
+}
+
+/* Peringatan layar biru: sisa waktu <= batas */
+@keyframes denyut-biru {
+    0%, 100% { box-shadow: 0 0 12px rgba(47, 123, 255, .35), 0 0 0 0 rgba(47, 123, 255, 0); }
+    50% { box-shadow: 0 0 34px rgba(47, 123, 255, .8), 0 0 0 6px rgba(47, 123, 255, .12); }
+}
+.unit-peringatan { border-color: var(--cyan) !important; background: rgba(47, 123, 255, .12) !important; animation: denyut-biru 1.6s ease-in-out infinite; }
+.unit-peringatan .unit-status, .unit-peringatan .slot-status { color: #ff6b81 !important; }
+.unit-habis { border-color: var(--merah) !important; }
+.unit-habis .unit-status, .unit-habis .slot-status { color: #ff4d4d !important; }
+@media (prefers-reduced-motion: reduce) { .unit-peringatan { animation: none; } }
+
+/* ---------- Antrean kasir ---------- */
+.antrean-baris {
+    display: flex; justify-content: space-between; align-items: center; gap: .75rem;
+    padding: .75rem 1rem; margin-bottom: .6rem;
+    border: 1px solid var(--garis); border-radius: 10px; background: rgba(255, 255, 255, .02);
+}
+
+/* ---------- Form booking ---------- */
+.paket-opsi {
+    padding: .8rem .4rem; border-radius: 12px; text-align: center;
+    background: rgba(255, 255, 255, .02); border: 1px solid var(--garis); color: var(--teks);
+    transition: .2s;
+}
+.paket-opsi:hover:not(:disabled) { border-color: var(--cyan); }
+.paket-opsi.aktif { border-color: var(--cyan); background: rgba(0, 229, 255, .1); box-shadow: 0 0 16px rgba(0, 229, 255, .25); color: var(--judul); }
+.paket-opsi:disabled { opacity: .45; cursor: not-allowed; }
+.addon-baris {
+    display: flex; justify-content: space-between; align-items: center; gap: .75rem;
+    padding: .65rem .9rem; margin-bottom: .5rem;
+    border: 1px solid var(--garis); border-radius: 10px;
+}
+.ringkasan { padding: 1rem; border-top: 1px solid var(--garis); border-bottom: 1px solid var(--garis); }
+
+/* ---------- Billing ---------- */
+.billing-kartu {
+    max-width: 560px; padding: 1.5rem; border-radius: 14px;
+    border: 2px solid rgba(0, 229, 255, .55); box-shadow: 0 0 24px rgba(0, 229, 255, .18);
+    background: rgba(255, 255, 255, .02);
+}
+.billing-baris { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; }
+.billing-baris > span:last-child { text-align: right; }
+.billing-total { margin-top: .5rem; padding-top: .6rem; border-top: 1px solid var(--garis); font-weight: 700; font-size: 1.1rem; color: var(--judul); }
+
+/* ---------- Cek extend ---------- */
+.extend-wrap { max-width: 480px; }
+.extend-kotak { padding: .85rem 1rem; border: 1px solid var(--garis); border-radius: 10px; background: rgba(255, 255, 255, .03); }
+.extend-durasi { color: var(--teks-redup); }
+.extend-hasil { padding: 1rem; border-radius: 12px; }
+.extend-ok { background: #0f9d58; color: #fff; }
+.extend-no { background: #d93025; color: #fff; }
+.extend-info { background: rgba(0, 229, 255, .1); border: 1px solid var(--garis); color: #8defff; }
+
+/* ---------- Jadwal per jam ---------- */
+.sel-kosong { background: rgba(34, 197, 94, .22) !important; color: #86efac !important; }
+.sel-booking { background: rgba(250, 204, 21, .25) !important; color: #fde68a !important; }
+.sel-main { background: rgba(239, 68, 68, .35) !important; color: #fecaca !important; }
+.sel-lewat { background: rgba(255, 255, 255, .05) !important; color: var(--teks-redup) !important; }

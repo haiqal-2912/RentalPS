@@ -29,7 +29,9 @@
             <th scope="col">Tanggal Main</th>
             <th scope="col">Jam</th>
             <th scope="col">Durasi (Jam)</th>
-            <th scope="col">Total Harga</th>
+            <th scope="col">Sewa</th>
+            <th scope="col">Add-ons</th>
+            <th scope="col">Total Bayar</th>
         </tr>
     </thead>
     <tbody>
@@ -44,10 +46,12 @@
                 <td>{{ $data->rentangJam() }}</td>
                                 <td>{{ $data->durasi_jam }}</td>
                 <td>@rupiah($data->Total_harga)</td>
+                                <td>@rupiah($data->total_addon)</td>
+                                <td>@rupiah($data->Total_harga + $data->total_addon)</td>
             </tr>
         @empty
             <tr>
-                <td colspan="9">Data Laporan Belum Ada</td>
+                <td colspan="11">Data Laporan Belum Ada</td>
             </tr>
         @endforelse
     </tbody>

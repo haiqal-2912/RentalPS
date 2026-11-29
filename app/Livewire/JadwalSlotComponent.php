@@ -77,7 +77,24 @@ class JadwalSlotComponent extends Component
             }
         }
 
-        $data['unit'] = Playstation::orderBy('Type')->orderBy('no_seri')->get(['id', 'Type', 'no_seri', 'harga_sewa']);
+        $data['unit'] = Playstation::orderBy('Type')->orderBy('no_seri')->get();
+
+        // Kartu status real-time per unit (Live Slot Board)
+        $aktifSemua = Transaksi::aktif()->get()->groupBy('playstation_id');
+        $data['kartu'] = $data['unit']->map(function ($u) use ($aktifSemua, $sekarang) {
+            $list = $aktifSemua->get($u->id, collect());
+            $main = $list->firstWhere('status', 'main');
+            $berikut = $list->whereIn('status', ['proses', 'dikonfirmasi'])
+                ->filter(fn($t) => $t->waktu_selesai->gt($sekarang))
+                ->sortBy('waktu_mulai')->first();
+            return [
+                'unit' => $u,
+                'status' => $main ? 'main' : ($berikut ? 'booking' : 'tersedia'),
+                'main' => $main,
+                'berikut' => $berikut,
+            ];
+        });
+        $data['batasPeringatan'] = (int) config('psone.peringatan_menit', 5) * 60;
         $data['jam'] = $jam;
         $data['hari'] = $hari;
         $data['grid'] = $grid;

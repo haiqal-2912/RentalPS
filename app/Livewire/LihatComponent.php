@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Livewire\Concerns\ChecksRole;
 use App\Models\Transaksi;
+use App\Services\AddonService;
 use Livewire\Component;
 use Livewire\WithoutUrlPagination;
 use Livewire\WithPagination;
@@ -47,19 +48,19 @@ class LihatComponent extends Component
             session()->flash('error','Booking harus dikonfirmasi dulu sebelum mulai main.');
             return;
         }
-        $transaksi->update(['status' => 'main']);
-        session()->flash('success','Sesi main dimulai');
-    }
-    /** Sesi main selesai (main -> selesai). Hanya yang selesai dihitung di laporan. */
-    public function selesai($id)
-    {
-        $this->hanyaKasir();
-        $transaksi = Transaksi::findOrFail($id);
-        if ($transaksi->status !== 'main') {
+        if (Transaksi::where('playstation_id', $transaksi->playstation_id)->where('status', 'main')->exists()) {
+            session()->flash('error','Unit masih dipakai. Selesaikan sesi sebelumnya dulu.');
             return;
         }
-        $transaksi->update(['status' => 'selesai']);
-        session()->flash('success','Sesi main selesai');
+        $transaksi->update(['status' => 'main', 'waktu_mulai_aktual' => now()->toDateTimeString()]);
+        session()->flash('success','Sesi main dimulai');
+    }
+    /** Perpanjang sesi 1 jam (kasir). Dicek terhadap booking lain. */
+    public function perpanjang($id)
+    {
+        $this->hanyaKasir();
+        [$ok, $pesan] = Transaksi::findOrFail($id)->perpanjang(1);
+        session()->flash($ok ? 'success' : 'error', $pesan);
     }
     /** Kasir: boleh membatalkan booking proses/dikonfirmasi. Pelanggan: hanya booking miliknya yang masih proses. */
     public function batalkan($id)
@@ -77,12 +78,15 @@ class LihatComponent extends Component
             return;
         }
         $transaksi->update(['status' => 'batal']);
+        AddonService::hapusUntuk($transaksi);
         session()->flash('success','Booking '.$transaksi->nomor().' dibatalkan, slot dikosongkan');
     }
     public function destroy($id)
     {
         $this->hanyaKasir();
-        Transaksi::findOrFail($id)->delete();
+        $transaksi = Transaksi::findOrFail($id);
+        AddonService::hapusUntuk($transaksi);
+        $transaksi->delete();
         session()->flash('success','Berhasil Hapus Data');
     }
 }

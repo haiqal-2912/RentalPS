@@ -6,7 +6,7 @@
 <div class="sidebar pe-4 pb-3">
     <nav class="navbar bg-light navbar-light">
         <a href="index.html" class="navbar-brand mx-4 mb-3">
-            <h3 class="text-primary"><i class="fa fa-map-marker-alt me-3"></i>PS ONE</h3>
+            <h5 class="text-primary mb-0 d-flex align-items-center"><span class="brand-logo">{{ strtoupper(substr(config('psone.nama_usaha'), 0, 1)) }}</span>{{ config('psone.nama_usaha') }}</h5>
         </a>
         <div class="d-flex align-items-center ms-4 mb-4">
             <div class="position-relative">

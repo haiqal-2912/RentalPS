@@ -33,6 +33,9 @@
                                     @endif
                                     <td>{{ $data->tanggal_pesan }}</td>
                                     <td>
+                                        @if ($data->transaksi)
+                                            <div class="small text-info">Add-on booking {{ $data->transaksi->labelUnit() }}</div>
+                                        @endif
                                         @foreach ($data->detail as $d)
                                             <div>{{ $d->menu->nama ?? '-' }} &times; {{ $d->jumlah }}
                                                 <small class="text-muted">(@rupiah($d->subtotal))</small>

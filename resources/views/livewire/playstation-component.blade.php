@@ -38,6 +38,8 @@
                                     <button class="btn btn-info" wire:click="edit({{ $data->id }})">Edit</button>
                                     <button class="btn btn-danger"
                                         wire:click="destroy({{ $data->id }})">Delete</button>
+                                    <a class="btn btn-outline-secondary" target="_blank"
+                                        href="{{ route('unit.extend', $data->id) }}">Link Extend</a>
                                 </td>
                             @endif
                         </tr>

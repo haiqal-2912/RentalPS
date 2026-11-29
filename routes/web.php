@@ -57,3 +57,13 @@ Route::get('katalog', [\App\Http\Controllers\KatalogController::class, 'index'])
 // Nota digital: kasir semua transaksi, pelanggan hanya miliknya
 Route::get('transaksi/{transaksi}/nota', [\App\Http\Controllers\NotaController::class, 'show'])
     ->name('transaksi.nota')->middleware('auth');
+
+// Kasir Billing & Kalkulator Open-Time
+Route::get('billing/{transaksi}', function (\App\Models\Transaksi $transaksi) {
+    return view('billing.index', compact('transaksi'));
+})->name('billing')->middleware(['auth', 'role:kasir']);
+
+// Cek Status Extend per unit (dibuka dari QR/link di unit). Status bisa dilihat tanpa login.
+Route::get('unit/{playstation}/extend', function (\App\Models\Playstation $playstation) {
+    return view('extend.index', compact('playstation'));
+})->name('unit.extend');

@@ -42,6 +42,22 @@
                         @enderror
                     </div>
 
+                    <div class="mb-3">
+                        <label for="fasilitas" class="form-label">Fasilitas Unit</label>
+                        <input type="text" class="form-control" wire:model="fasilitas" id="fasilitas"
+                            placeholder="Contoh: Ruang AC, TV 50 Inch">
+                        @error('fasilitas')
+                            <div class="form text text-danger"> {{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="mb-3">
+                        <label for="daftar_game" class="form-label">Daftar Game</label>
+                        <input type="text" class="form-control" wire:model="daftar_game" id="daftar_game"
+                            placeholder="Contoh: FC26, eFootball, Tekken 8">
+                        @error('daftar_game')
+                            <div class="form text text-danger"> {{ $message }}</div>
+                        @enderror
+                    </div>
                     <button type="button" wire:click="update({{ $id }})" class="btn btn-primary">Perbarui</button>
                 </form>
             </div>

@@ -18,7 +18,7 @@ class PesananMenuComponent extends Component
     {
         abort_unless($this->isKasir() || $this->isPelanggan(), 403);
 
-        $query = PesananMenu::with(['users', 'detail.menu'])->latest('id');
+        $query = PesananMenu::with(['users', 'detail.menu', 'transaksi.playstation'])->latest('id');
         // Pelanggan hanya boleh melihat pesanannya sendiri
         if ($this->isPelanggan()) {
             $query->where('user_id', auth()->id());

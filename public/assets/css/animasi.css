@@ -1,0 +1,37 @@
+/* =====================================================================
+   Animasi: Lenis (smooth scroll) + GSAP/ScrollTrigger (judul per kata)
+   + Motion (card masuk & hover)
+   ===================================================================== */
+
+/* ---------- Lenis ---------- */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* ---------- Judul per kata ---------- */
+.kata {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: .14em;   /* ruang untuk huruf g, y, p, dst. agar tidak terpotong */
+    margin-bottom: -.14em;
+}
+.kata-isi {
+    display: inline-block;
+    will-change: transform, opacity;
+}
+
+/* ---------- Anti-kedip ----------
+   Class "anim-pending" dipasang di <html> oleh script kecil di <head>, lalu dicabut oleh
+   animasi.js begitu siap (atau otomatis setelah 2,5 detik jika library gagal dimuat),
+   jadi konten tidak akan pernah tersembunyi selamanya. */
+html.anim-pending .container-fluid :is(h1, h2, h3, h4, h5, h6) { visibility: hidden; }
+html.anim-pending :is(.card, .container-fluid .bg-light.rounded, .container-fluid .bg-white.rounded, .unit-kartu, .billing-kartu) { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+    html.anim-pending .container-fluid :is(h1, h2, h3, h4, h5, h6) { visibility: visible; }
+    html.anim-pending :is(.card, .container-fluid .bg-light.rounded, .container-fluid .bg-white.rounded, .unit-kartu, .billing-kartu) { opacity: 1; }
+}

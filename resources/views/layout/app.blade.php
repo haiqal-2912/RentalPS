@@ -29,6 +29,7 @@
 
     <!-- Template Stylesheet -->
     <link href="{{ asset ('assets/css/style.css')}}" rel="stylesheet">
+    @include('layout.animasi-head')
     @livewireStyles
 </head>
 
@@ -84,6 +85,7 @@
 
     <!-- Template Javascript -->
     <script src="{{ asset ('assets/js/main.js')}}"></script>
+    @include('layout.animasi-scripts')
     @livewireScripts
 </body>
 

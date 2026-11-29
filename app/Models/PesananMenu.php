@@ -16,6 +16,11 @@ class PesananMenu extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    public function transaksi()
+    {
+        return $this->belongsTo(Transaksi::class, 'transaksi_id');
+    }
+
     public function detail()
     {
         return $this->hasMany(DetailPesananMenu::class, 'pesanan_menu_id');
